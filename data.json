@@ -1,0 +1,172 @@
+{
+  "tennis": {
+    "players": [
+      {
+        "id": "t1", "name": "M. Torres", "matchesPlayed": 48, "wins": 39, "losses": 9,
+        "acesPerMatch": 9.8, "doubleFaultsPerMatch": 2.1, "firstServePct": 66,
+        "firstServeWonPct": 78, "breakPointConversionPct": 44, "winnersPerMatch": 33,
+        "unforcedErrorsPerMatch": 19,
+        "recentForm": [
+          { "match": "vs K. Ito", "aces": 11, "firstServePct": 64, "winners": 30, "unforcedErrors": 22, "result": "W" },
+          { "match": "vs S. Bailey", "aces": 8, "firstServePct": 68, "winners": 28, "unforcedErrors": 17, "result": "W" },
+          { "match": "vs R. Costa", "aces": 14, "firstServePct": 70, "winners": 41, "unforcedErrors": 24, "result": "W" },
+          { "match": "vs D. Voss", "aces": 6, "firstServePct": 61, "winners": 22, "unforcedErrors": 20, "result": "L" },
+          { "match": "vs A. Kapoor", "aces": 12, "firstServePct": 67, "winners": 35, "unforcedErrors": 15, "result": "W" },
+          { "match": "vs K. Ito", "aces": 10, "firstServePct": 69, "winners": 31, "unforcedErrors": 18, "result": "W" }
+        ]
+      },
+      {
+        "id": "t2", "name": "K. Ito", "matchesPlayed": 44, "wins": 31, "losses": 13,
+        "acesPerMatch": 6.4, "doubleFaultsPerMatch": 1.8, "firstServePct": 61,
+        "firstServeWonPct": 71, "breakPointConversionPct": 39, "winnersPerMatch": 26,
+        "unforcedErrorsPerMatch": 21,
+        "recentForm": [
+          { "match": "vs M. Torres", "aces": 5, "firstServePct": 58, "winners": 21, "unforcedErrors": 25, "result": "L" },
+          { "match": "vs D. Voss", "aces": 7, "firstServePct": 63, "winners": 27, "unforcedErrors": 19, "result": "W" },
+          { "match": "vs A. Kapoor", "aces": 8, "firstServePct": 65, "winners": 30, "unforcedErrors": 16, "result": "W" },
+          { "match": "vs R. Costa", "aces": 4, "firstServePct": 55, "winners": 18, "unforcedErrors": 26, "result": "L" },
+          { "match": "vs S. Bailey", "aces": 9, "firstServePct": 66, "winners": 29, "unforcedErrors": 20, "result": "W" },
+          { "match": "vs M. Torres", "aces": 6, "firstServePct": 60, "winners": 22, "unforcedErrors": 21, "result": "L" }
+        ]
+      },
+      {
+        "id": "t3", "name": "S. Bailey", "matchesPlayed": 40, "wins": 24, "losses": 16,
+        "acesPerMatch": 7.9, "doubleFaultsPerMatch": 3.0, "firstServePct": 59,
+        "firstServeWonPct": 69, "breakPointConversionPct": 36, "winnersPerMatch": 29,
+        "unforcedErrorsPerMatch": 27,
+        "recentForm": [
+          { "match": "vs A. Kapoor", "aces": 9, "firstServePct": 60, "winners": 31, "unforcedErrors": 29, "result": "L" },
+          { "match": "vs D. Voss", "aces": 6, "firstServePct": 55, "winners": 24, "unforcedErrors": 30, "result": "L" },
+          { "match": "vs K. Ito", "aces": 5, "firstServePct": 58, "winners": 22, "unforcedErrors": 25, "result": "L" },
+          { "match": "vs M. Torres", "aces": 10, "firstServePct": 62, "winners": 32, "unforcedErrors": 22, "result": "L" },
+          { "match": "vs R. Costa", "aces": 12, "firstServePct": 64, "winners": 35, "unforcedErrors": 20, "result": "W" },
+          { "match": "vs D. Voss", "aces": 8, "firstServePct": 61, "winners": 28, "unforcedErrors": 26, "result": "W" }
+        ]
+      },
+      {
+        "id": "t4", "name": "D. Voss", "matchesPlayed": 42, "wins": 26, "losses": 16,
+        "acesPerMatch": 5.2, "doubleFaultsPerMatch": 1.5, "firstServePct": 64,
+        "firstServeWonPct": 74, "breakPointConversionPct": 41, "winnersPerMatch": 24,
+        "unforcedErrorsPerMatch": 16,
+        "recentForm": [
+          { "match": "vs K. Ito", "aces": 4, "firstServePct": 62, "winners": 20, "unforcedErrors": 15, "result": "L" },
+          { "match": "vs S. Bailey", "aces": 6, "firstServePct": 66, "winners": 26, "unforcedErrors": 17, "result": "W" },
+          { "match": "vs M. Torres", "aces": 5, "firstServePct": 60, "winners": 19, "unforcedErrors": 18, "result": "W" },
+          { "match": "vs A. Kapoor", "aces": 7, "firstServePct": 68, "winners": 28, "unforcedErrors": 14, "result": "W" },
+          { "match": "vs R. Costa", "aces": 3, "firstServePct": 58, "winners": 17, "unforcedErrors": 19, "result": "L" },
+          { "match": "vs S. Bailey", "aces": 5, "firstServePct": 63, "winners": 22, "unforcedErrors": 16, "result": "L" }
+        ]
+      },
+      {
+        "id": "t5", "name": "A. Kapoor", "matchesPlayed": 39, "wins": 22, "losses": 17,
+        "acesPerMatch": 4.6, "doubleFaultsPerMatch": 2.4, "firstServePct": 57,
+        "firstServeWonPct": 66, "breakPointConversionPct": 33, "winnersPerMatch": 21,
+        "unforcedErrorsPerMatch": 23,
+        "recentForm": [
+          { "match": "vs D. Voss", "aces": 3, "firstServePct": 54, "winners": 17, "unforcedErrors": 24, "result": "L" },
+          { "match": "vs M. Torres", "aces": 5, "firstServePct": 59, "winners": 20, "unforcedErrors": 21, "result": "L" },
+          { "match": "vs K. Ito", "aces": 6, "firstServePct": 61, "winners": 23, "unforcedErrors": 19, "result": "L" },
+          { "match": "vs S. Bailey", "aces": 4, "firstServePct": 56, "winners": 18, "unforcedErrors": 25, "result": "W" },
+          { "match": "vs R. Costa", "aces": 5, "firstServePct": 58, "winners": 21, "unforcedErrors": 22, "result": "W" },
+          { "match": "vs D. Voss", "aces": 4, "firstServePct": 55, "winners": 19, "unforcedErrors": 26, "result": "L" }
+        ]
+      },
+      {
+        "id": "t6", "name": "R. Costa", "matchesPlayed": 41, "wins": 20, "losses": 21,
+        "acesPerMatch": 8.7, "doubleFaultsPerMatch": 3.6, "firstServePct": 60,
+        "firstServeWonPct": 68, "breakPointConversionPct": 31, "winnersPerMatch": 32,
+        "unforcedErrorsPerMatch": 29,
+        "recentForm": [
+          { "match": "vs S. Bailey", "aces": 10, "firstServePct": 59, "winners": 33, "unforcedErrors": 27, "result": "W" },
+          { "match": "vs A. Kapoor", "aces": 7, "firstServePct": 57, "winners": 28, "unforcedErrors": 30, "result": "L" },
+          { "match": "vs D. Voss", "aces": 9, "firstServePct": 61, "winners": 31, "unforcedErrors": 26, "result": "W" },
+          { "match": "vs K. Ito", "aces": 6, "firstServePct": 56, "winners": 25, "unforcedErrors": 31, "result": "W" },
+          { "match": "vs M. Torres", "aces": 8, "firstServePct": 58, "winners": 29, "unforcedErrors": 28, "result": "L" },
+          { "match": "vs S. Bailey", "aces": 11, "firstServePct": 62, "winners": 34, "unforcedErrors": 25, "result": "L" }
+        ]
+      }
+    ]
+  },
+  "cricket": {
+    "players": [
+      {
+        "id": "c1", "name": "A. Devine", "team": "Coastal Strikers", "role": "Batter",
+        "matches": 52, "runs": 2140, "average": 46.5, "strikeRate": 138.2,
+        "hundreds": 4, "fifties": 14, "wicketsTaken": 0, "economy": null,
+        "recentForm": [
+          { "match": "vs Northbridge Warriors", "runs": 78, "strikeRate": 145, "wickets": 0, "economy": null },
+          { "match": "vs Vale United", "runs": 22, "strikeRate": 110, "wickets": 0, "economy": null },
+          { "match": "vs Highland XI", "runs": 104, "strikeRate": 152, "wickets": 0, "economy": null },
+          { "match": "vs Riverside Royals", "runs": 8, "strikeRate": 80, "wickets": 0, "economy": null },
+          { "match": "vs Northbridge Warriors", "runs": 61, "strikeRate": 133, "wickets": 0, "economy": null },
+          { "match": "vs Vale United", "runs": 45, "strikeRate": 128, "wickets": 0, "economy": null }
+        ]
+      },
+      {
+        "id": "c2", "name": "D. Bennett", "team": "Northbridge Warriors", "role": "Bowler",
+        "matches": 49, "runs": 210, "average": 12.4, "strikeRate": 96.1,
+        "hundreds": 0, "fifties": 0, "wicketsTaken": 87, "economy": 6.8,
+        "recentForm": [
+          { "match": "vs Coastal Strikers", "runs": 4, "strikeRate": 66, "wickets": 3, "economy": 6.2 },
+          { "match": "vs Highland XI", "runs": 0, "strikeRate": 0, "wickets": 1, "economy": 7.4 },
+          { "match": "vs Riverside Royals", "runs": 12, "strikeRate": 120, "wickets": 4, "economy": 5.9 },
+          { "match": "vs Vale United", "runs": 6, "strikeRate": 85, "wickets": 2, "economy": 7.1 },
+          { "match": "vs Coastal Strikers", "runs": 0, "strikeRate": 0, "wickets": 2, "economy": 6.5 },
+          { "match": "vs Highland XI", "runs": 8, "strikeRate": 100, "wickets": 3, "economy": 6.0 }
+        ]
+      },
+      {
+        "id": "c3", "name": "R. Sharma-lite", "team": "Vale United", "role": "All-rounder",
+        "matches": 55, "runs": 1580, "average": 34.8, "strikeRate": 124.6,
+        "hundreds": 1, "fifties": 10, "wicketsTaken": 41, "economy": 7.9,
+        "recentForm": [
+          { "match": "vs Highland XI", "runs": 52, "strikeRate": 130, "wickets": 1, "economy": 7.5 },
+          { "match": "vs Coastal Strikers", "runs": 18, "strikeRate": 110, "wickets": 2, "economy": 8.1 },
+          { "match": "vs Riverside Royals", "runs": 67, "strikeRate": 141, "wickets": 0, "economy": 8.4 },
+          { "match": "vs Northbridge Warriors", "runs": 34, "strikeRate": 118, "wickets": 1, "economy": 7.6 },
+          { "match": "vs Highland XI", "runs": 41, "strikeRate": 122, "wickets": 2, "economy": 7.8 },
+          { "match": "vs Coastal Strikers", "runs": 29, "strikeRate": 115, "wickets": 1, "economy": 8.0 }
+        ]
+      },
+      {
+        "id": "c4", "name": "L. Marsh", "team": "Highland XI", "role": "Batter",
+        "matches": 47, "runs": 1720, "average": 39.1, "strikeRate": 119.3,
+        "hundreds": 2, "fifties": 11, "wicketsTaken": 0, "economy": null,
+        "recentForm": [
+          { "match": "vs Vale United", "runs": 33, "strikeRate": 112, "wickets": 0, "economy": null },
+          { "match": "vs Coastal Strikers", "runs": 91, "strikeRate": 138, "wickets": 0, "economy": null },
+          { "match": "vs Northbridge Warriors", "runs": 12, "strikeRate": 90, "wickets": 0, "economy": null },
+          { "match": "vs Riverside Royals", "runs": 58, "strikeRate": 120, "wickets": 0, "economy": null },
+          { "match": "vs Vale United", "runs": 27, "strikeRate": 105, "wickets": 0, "economy": null },
+          { "match": "vs Coastal Strikers", "runs": 40, "strikeRate": 116, "wickets": 0, "economy": null }
+        ]
+      },
+      {
+        "id": "c5", "name": "P. Okafor", "team": "Riverside Royals", "role": "Bowler",
+        "matches": 51, "runs": 95, "average": 8.6, "strikeRate": 71.4,
+        "hundreds": 0, "fifties": 0, "wicketsTaken": 79, "economy": 7.2,
+        "recentForm": [
+          { "match": "vs Highland XI", "runs": 2, "strikeRate": 50, "wickets": 2, "economy": 6.8 },
+          { "match": "vs Vale United", "runs": 0, "strikeRate": 0, "wickets": 3, "economy": 6.4 },
+          { "match": "vs Coastal Strikers", "runs": 5, "strikeRate": 71, "wickets": 1, "economy": 7.9 },
+          { "match": "vs Northbridge Warriors", "runs": 0, "strikeRate": 0, "wickets": 4, "economy": 6.1 },
+          { "match": "vs Highland XI", "runs": 3, "strikeRate": 60, "wickets": 2, "economy": 7.0 },
+          { "match": "vs Vale United", "runs": 0, "strikeRate": 0, "wickets": 1, "economy": 8.2 }
+        ]
+      },
+      {
+        "id": "c6", "name": "T. Nakamura", "team": "Coastal Strikers", "role": "All-rounder",
+        "matches": 46, "runs": 1230, "average": 29.3, "strikeRate": 131.7,
+        "hundreds": 0, "fifties": 7, "wicketsTaken": 35, "economy": 8.3,
+        "recentForm": [
+          { "match": "vs Northbridge Warriors", "runs": 24, "strikeRate": 133, "wickets": 1, "economy": 8.5 },
+          { "match": "vs Vale United", "runs": 46, "strikeRate": 142, "wickets": 0, "economy": 8.9 },
+          { "match": "vs Highland XI", "runs": 12, "strikeRate": 105, "wickets": 2, "economy": 7.8 },
+          { "match": "vs Riverside Royals", "runs": 55, "strikeRate": 138, "wickets": 1, "economy": 8.1 },
+          { "match": "vs Northbridge Warriors", "runs": 8, "strikeRate": 95, "wickets": 0, "economy": 9.0 },
+          { "match": "vs Vale United", "runs": 33, "strikeRate": 128, "wickets": 2, "economy": 7.6 }
+        ]
+      }
+    ]
+  }
+}

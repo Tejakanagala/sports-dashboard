@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sports Statistics Dashboard — Tennis & Cricket Analytics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg-deep:#0A0F1C;
+    --bg-panel:#111a2c;
+    --bg-panel-2:#16213a;
+    --line:rgba(237,239,244,0.09);
+    --line-strong:rgba(237,239,244,0.16);
+    --text-primary:#EDEFF4;
+    --text-secondary:#8C9AB8;
+    --text-dim:#5b6684;
+    --tennis:#D4FF4F;
+    --tennis-dim:rgba(212,255,79,0.14);
+    --cricket:#FF5C5C;
+    --cricket-dim:rgba(255,92,92,0.14);
+    --cyan:#4FD8E8;
+    --cyan-dim:rgba(79,216,232,0.14);
+    --font-display:'Bebas Neue', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+    --max:1200px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--bg-deep); color:var(--text-primary);
+    font-family:var(--font-body); line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:""; position:fixed; inset:0;
+    background-image:
+      radial-gradient(ellipse 900px 500px at 15% -5%, rgba(212,255,79,0.06), transparent 60%),
+      radial-gradient(ellipse 900px 500px at 85% 10%, rgba(255,92,92,0.05), transparent 60%);
+    pointer-events:none; z-index:0;
+  }
+  a{color:inherit;}
+  h1,h2,h3{font-family:var(--font-display); font-weight:400;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 24px; position:relative; z-index:1;}
+  ::-webkit-scrollbar{height:8px; width:8px;}
+  ::-webkit-scrollbar-thumb{background:var(--line-strong); border-radius:4px;}
+
+  /* NAV */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,15,28,0.9); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--max); margin:0 auto; padding:14px 24px;
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand .dot{width:9px; height:9px; border-radius:50%; background:var(--tennis); box-shadow:0 0 10px var(--tennis);}
+  .brand-text{font-family:var(--font-mono); font-weight:700; font-size:14px; letter-spacing:0.03em;}
+  .back-link{
+    font-family:var(--font-mono); font-size:11.5px; color:var(--text-secondary);
+    border:1px solid var(--line-strong); padding:8px 14px; border-radius:6px; text-decoration:none;
+  }
+  .back-link:hover{color:var(--tennis); border-color:var(--tennis);}
+
+  /* HERO */
+  .hero{padding:56px 0 28px;}
+  .eyebrow{
+    font-family:var(--font-mono); font-size:11.5px; letter-spacing:0.16em; text-transform:uppercase;
+    color:var(--tennis); display:flex; align-items:center; gap:8px; margin-bottom:12px;
+  }
+  .eyebrow::before{content:"//"; color:var(--text-dim);}
+  .hero h1{font-size:clamp(30px,5vw,54px); text-transform:uppercase; line-height:1.02; max-width:760px;}
+  .hero p{color:var(--text-secondary); max-width:620px; margin-top:14px; font-size:15px;}
+
+  /* SPORT TOGGLE */
+  .sport-toggle{
+    display:inline-flex; border:1px solid var(--line-strong); border-radius:8px; overflow:hidden;
+    margin:26px 0 0;
+  }
+  .sport-toggle button{
+    font-family:var(--font-mono); font-size:12.5px; letter-spacing:0.06em; text-transform:uppercase;
+    padding:11px 22px; background:transparent; border:0; color:var(--text-secondary); cursor:pointer;
+    transition:all .2s;
+  }
+  .sport-toggle button.active.tennis{background:var(--tennis); color:var(--bg-deep); font-weight:700;}
+  .sport-toggle button.active.cricket{background:var(--cricket); color:var(--bg-deep); font-weight:700;}
+  .sport-toggle button:not(.active):hover{color:var(--text-primary);}
+
+  /* SECTION */
+  .section{padding:28px 0;}
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:18px;}
+  .section-title{font-size:22px; text-transform:uppercase; letter-spacing:0.01em;}
+  .section-note{font-family:var(--font-mono); font-size:11.5px; color:var(--text-dim);}
+
+  /* STAT CARDS */
+  .stat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:8px;}
+  .stat-card{
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:10px; padding:18px 20px;
+  }
+  .stat-card .v{font-family:var(--font-mono); font-weight:700; font-size:26px;}
+  .stat-card .l{font-family:var(--font-mono); font-size:10.5px; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.06em; margin-top:6px;}
+  .stat-card.accent-tennis .v{color:var(--tennis);}
+  .stat-card.accent-cricket .v{color:var(--cricket);}
+  .stat-card.accent-cyan .v{color:var(--cyan);}
+
+  /* PANEL */
+  .panel{background:var(--bg-panel); border:1px solid var(--line); border-radius:12px; padding:24px;}
+  .panel + .panel{margin-top:18px;}
+
+  /* COMPARISON */
+  .compare-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:18px;}
+  .select-wrap{display:flex; flex-direction:column; gap:8px;}
+  .select-wrap label{font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:0.07em; color:var(--text-dim);}
+  select{
+    background:var(--bg-panel-2); color:var(--text-primary); border:1px solid var(--line-strong);
+    border-radius:8px; padding:10px 12px; font-family:var(--font-body); font-size:14px; cursor:pointer;
+  }
+  .charts-row{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  .chart-box{background:var(--bg-panel-2); border:1px solid var(--line); border-radius:10px; padding:18px;}
+  .chart-box h4{
+    font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:0.08em;
+    color:var(--text-secondary); margin-bottom:12px; font-weight:600;
+  }
+  .chart-canvas-wrap{position:relative; height:260px;}
+
+  /* TABLE */
+  table{width:100%; border-collapse:collapse; font-size:13.5px;}
+  thead th{
+    text-align:left; font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase;
+    letter-spacing:0.06em; color:var(--text-dim); padding:10px 12px; border-bottom:1px solid var(--line-strong);
+    cursor:pointer; white-space:nowrap; user-select:none;
+  }
+  thead th:hover{color:var(--text-primary);}
+  thead th.sorted{color:var(--tennis);}
+  tbody td{padding:11px 12px; border-bottom:1px solid var(--line); white-space:nowrap;}
+  tbody tr{cursor:pointer; transition:background .15s;}
+  tbody tr:hover{background:rgba(255,255,255,0.02);}
+  tbody tr.selected{background:var(--tennis-dim);}
+  .table-scroll{overflow-x:auto;}
+  .name-cell{font-weight:600;}
+  .pill{
+    font-family:var(--font-mono); font-size:10.5px; padding:3px 8px; border-radius:100px;
+    border:1px solid var(--line-strong); color:var(--text-secondary);
+  }
+
+  .loading, .error{
+    display:flex; align-items:center; justify-content:center; height:300px;
+    font-family:var(--font-mono); font-size:13px; color:var(--text-secondary); gap:10px;
+  }
+  .spinner{
+    width:16px; height:16px; border-radius:50%; border:2px solid var(--line-strong);
+    border-top-color:var(--tennis); animation:spin .8s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  footer{
+    padding:30px 0; text-align:center; font-family:var(--font-mono); font-size:11px;
+    color:var(--text-dim); border-top:1px solid var(--line); margin-top:20px;
+  }
+
+  @media (max-width:900px){
+    .stat-grid{grid-template-columns:repeat(2,1fr);}
+    .compare-grid{grid-template-columns:1fr;}
+    .charts-row{grid-template-columns:1fr;}
+  }
+  @media (max-width:560px){
+    .stat-grid{grid-template-columns:1fr 1fr;}
+    .hero{padding:40px 0 20px;}
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useMemo, useRef } = React;
+
+// ---------- Reusable components ----------
+
+function StatCard({ value, label, accent }) {
+  return (
+    <div className={`stat-card ${accent ? "accent-" + accent : ""}`}>
+      <div className="v">{value}</div>
+      <div className="l">{label}</div>
+    </div>
+  );
+}
+
+function PlayerSelect({ label, players, value, onChange }) {
+  return (
+    <div className="select-wrap">
+      <label>{label}</label>
+      <select value={value} onChange={(e) => onChange(e.target.value)}>
+        {players.map((p) => (
+          <option key={p.id} value={p.id}>{p.name}</option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
+function BarChart({ id, labels, datasets, options }) {
+  const canvasRef = useRef(null);
+  const chartRef = useRef(null);
+
+  useEffect(() => {
+    if (chartRef.current) chartRef.current.destroy();
+    const ctx = canvasRef.current.getContext("2d");
+    chartRef.current = new Chart(ctx, {
+      type: "bar",
+      data: { labels, datasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { color: "#8C9AB8", font: { family: "JetBrains Mono", size: 10 } } },
+        },
+        scales: {
+          x: { ticks: { color: "#8C9AB8", font: { size: 10 } }, grid: { color: "rgba(237,239,244,0.06)" } },
+          y: { ticks: { color: "#8C9AB8", font: { size: 10 } }, grid: { color: "rgba(237,239,244,0.06)" } },
+        },
+        ...options,
+      },
+    });
+    return () => chartRef.current && chartRef.current.destroy();
+  }, [JSON.stringify(labels), JSON.stringify(datasets)]);
+
+  return <canvas ref={canvasRef} id={id}></canvas>;
+}
+
+function LineChart({ id, labels, datasets }) {
+  const canvasRef = useRef(null);
+  const chartRef = useRef(null);
+
+  useEffect(() => {
+    if (chartRef.current) chartRef.current.destroy();
+    const ctx = canvasRef.current.getContext("2d");
+    chartRef.current = new Chart(ctx, {
+      type: "line",
+      data: { labels, datasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { color: "#8C9AB8", font: { family: "JetBrains Mono", size: 10 } } },
+        },
+        scales: {
+          x: { ticks: { color: "#8C9AB8", font: { size: 9 } }, grid: { color: "rgba(237,239,244,0.06)" } },
+          y: { ticks: { color: "#8C9AB8", font: { size: 10 } }, grid: { color: "rgba(237,239,244,0.06)" } },
+        },
+      },
+    });
+    return () => chartRef.current && chartRef.current.destroy();
+  }, [JSON.stringify(labels), JSON.stringify(datasets)]);
+
+  return <canvas ref={canvasRef} id={id}></canvas>;
+}
+
+function SortableTable({ columns, rows, selectedIds, onRowClick }) {
+  const [sortKey, setSortKey] = useState(columns[1].key);
+  const [sortDir, setSortDir] = useState("desc");
+
+  const sortedRows = useMemo(() => {
+    const copy = [...rows];
+    copy.sort((a, b) => {
+      const av = a[sortKey], bv = b[sortKey];
+      if (typeof av === "string") return sortDir === "asc" ? av.localeCompare(bv) : bv.localeCompare(av);
+      return sortDir === "asc" ? (av ?? -Infinity) - (bv ?? -Infinity) : (bv ?? -Infinity) - (av ?? -Infinity);
+    });
+    return copy;
+  }, [rows, sortKey, sortDir]);
+
+  function toggleSort(key) {
+    if (sortKey === key) setSortDir(sortDir === "asc" ? "desc" : "asc");
+    else { setSortKey(key); setSortDir("desc"); }
+  }
+
+  return (
+    <div className="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            {columns.map((c) => (
+              <th key={c.key} className={sortKey === c.key ? "sorted" : ""} onClick={() => toggleSort(c.key)}>
+                {c.label}{sortKey === c.key ? (sortDir === "asc" ? " ▲" : " ▼") : ""}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {sortedRows.map((r) => (
+            <tr key={r.id} className={selectedIds.includes(r.id) ? "selected" : ""} onClick={() => onRowClick(r.id)}>
+              {columns.map((c) => (
+                <td key={c.key} className={c.key === "name" ? "name-cell" : ""}>
+                  {c.render ? c.render(r) : (r[c.key] ?? "—")}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+// ---------- Sport-specific views ----------
+
+function TennisView({ players }) {
+  const [pA, setPA] = useState(players[0].id);
+  const [pB, setPB] = useState(players[1].id);
+  const [selected, setSelected] = useState([players[0].id, players[1].id]);
+
+  const playerA = players.find((p) => p.id === pA);
+  const playerB = players.find((p) => p.id === pB);
+
+  useEffect(() => { setSelected([pA, pB]); }, [pA, pB]);
+
+  const leagueAvgAces = (players.reduce((s, p) => s + p.acesPerMatch, 0) / players.length).toFixed(1);
+  const leagueAvgFirstServe = Math.round(players.reduce((s, p) => s + p.firstServePct, 0) / players.length);
+  const topWinRate = players.reduce((best, p) => {
+    const wr = p.wins / p.matchesPlayed;
+    return wr > best.wr ? { name: p.name, wr } : best;
+  }, { name: "", wr: 0 });
+
+  const compareLabels = ["Aces/Match", "1st Serve %", "BP Conv %", "Winners/Match", "UE/Match"];
+  const compareData = (p) => [p.acesPerMatch, p.firstServePct, p.breakPointConversionPct, p.winnersPerMatch, p.unforcedErrorsPerMatch];
+
+  const trendLabels = playerA.recentForm.map((m, i) => `M${i + 1}`);
+
+  function handleRowClick(id) {
+    setSelected((prev) => {
+      const next = prev.includes(id) ? prev : [prev[1], id];
+      const uniq = [...new Set(next)].slice(-2);
+      if (uniq.length === 2) { setPA(uniq[0]); setPB(uniq[1]); }
+      return uniq;
+    });
+  }
+
+  return (
+    <React.Fragment>
+      <div className="section">
+        <div className="section-head">
+          <h2 className="section-title">League Overview</h2>
+          <span className="section-note">{players.length} players tracked</span>
+        </div>
+        <div className="stat-grid">
+          <StatCard value={leagueAvgAces} label="Avg Aces / Match" accent="tennis" />
+          <StatCard value={leagueAvgFirstServe + "%"} label="Avg 1st Serve %" accent="cyan" />
+          <StatCard value={topWinRate.name} label="Best Win Rate" accent="tennis" />
+          <StatCard value={players.length} label="Players Tracked" accent="cyan" />
+        </div>
+      </div>
+
+      <div className="section">
+        <div className="section-head">
+          <h2 className="section-title">Player Comparison</h2>
+          <span className="section-note">select two players to compare</span>
+        </div>
+        <div className="panel">
+          <div className="compare-grid">
+            <PlayerSelect label="Player A" players={players} value={pA} onChange={setPA} />
+            <PlayerSelect label="Player B" players={players} value={pB} onChange={setPB} />
+          </div>
+          <div className="charts-row">
+            <div className="chart-box">
+              <h4>Head-to-Head Stat Comparison</h4>
+              <div className="chart-canvas-wrap">
+                <BarChart
+                  id="tennis-compare"
+                  labels={compareLabels}
+                  datasets={[
+                    { label: playerA.name, data: compareData(playerA), backgroundColor: "#D4FF4F" },
+                    { label: playerB.name, data: compareData(playerB), backgroundColor: "#FF5C5C" },
+                  ]}
+                />
+              </div>
+            </div>
+            <div className="chart-box">
+              <h4>{playerA.name} — Aces Trend (Last 6)</h4>
+              <div className="chart-canvas-wrap">
+                <LineChart
+                  id="tennis-trend"
+                  labels={trendLabels}
+                  datasets={[
+                    { label: "Aces", data: playerA.recentForm.map((m) => m.aces), borderColor: "#D4FF4F", backgroundColor: "rgba(212,255,79,0.15)", tension: 0.35, fill: true },
+                    { label: "Unforced Errors", data: playerA.recentForm.map((m) => m.unforcedErrors), borderColor: "#4FD8E8", backgroundColor: "rgba(79,216,232,0.1)", tension: 0.35, fill: true },
+                  ]}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="section">
+        <div className="section-head">
+          <h2 className="section-title">Leaderboard</h2>
+          <span className="section-note">click a row to compare</span>
+        </div>
+        <div className="panel">
+          <SortableTable
+            columns={[
+              { key: "name", label: "Player" },
+              { key: "matchesPlayed", label: "Matches" },
+              { key: "wins", label: "Wins" },
+              { key: "acesPerMatch", label: "Aces/M" },
+              { key: "firstServePct", label: "1st Serve %" },
+              { key: "breakPointConversionPct", label: "BP Conv %" },
+              { key: "winnersPerMatch", label: "Winners/M" },
+            ]}
+            rows={players}
+            selectedIds={selected}
+            onRowClick={handleRowClick}
+          />
+        </div>
+      </div>
+    </React.Fragment>
+  );
+}
+
+function CricketView({ players }) {
+  const [pA, setPA] = useState(players[0].id);
+  const [pB, setPB] = useState(players[1].id);
+  const [selected, setSelected] = useState([players[0].id, players[1].id]);
+
+  const playerA = players.find((p) => p.id === pA);
+  const playerB = players.find((p) => p.id === pB);
+
+  useEffect(() => { setSelected([pA, pB]); }, [pA, pB]);
+
+  const totalRuns = players.reduce((s, p) => s + p.runs, 0);
+  const totalWickets = players.reduce((s, p) => s + p.wicketsTaken, 0);
+  const topScorer = players.reduce((best, p) => (p.runs > best.runs ? p : best), players[0]);
+  const teams = [...new Set(players.map((p) => p.team))];
+
+  const compareLabels = ["Runs", "Strike Rate", "Average", "Wickets", "Economy"];
+  const compareData = (p) => [p.runs / 20, p.strikeRate, p.average, p.wicketsTaken, (p.economy || 0) * 10];
+
+  const trendLabels = playerA.recentForm.map((m, i) => `M${i + 1}`);
+
+  function handleRowClick(id) {
+    setSelected((prev) => {
+      const next = prev.includes(id) ? prev : [prev[1], id];
+      const uniq = [...new Set(next)].slice(-2);
+      if (uniq.length === 2) { setPA(uniq[0]); setPB(uniq[1]); }
+      return uniq;
+    });
+  }
+
+  return (
+    <React.Fragment>
+      <div className="section">
+        <div className="section-head">
+          <h2 className="section-title">League Overview</h2>
+          <span className="section-note">{teams.length} teams · {players.length} players tracked</span>
+        </div>
+        <div className="stat-grid">
+          <StatCard value={totalRuns.toLocaleString()} label="Total Runs Tracked" accent="cricket" />
+          <StatCard value={totalWickets} label="Total Wickets Tracked" accent="cyan" />
+          <StatCard value={topScorer.name} label="Top Run Scorer" accent="cricket" />
+          <StatCard value={teams.length} label="Teams" accent="cyan" />
+        </div>
+      </div>
+
+      <div className="section">
+        <div className="section-head">
+          <h2 className="section-title">Player Comparison</h2>
+          <span className="section-note">select two players to compare (chart normalizes runs ÷20, economy ×10 for scale)</span>
+        </div>
+        <div className="panel">
+          <div className="compare-grid">
+            <PlayerSelect label="Player A" players={players} value={pA} onChange={setPA} />
+            <PlayerSelect label="Player B" players={players} value={pB} onChange={setPB} />
+          </div>
+          <div className="charts-row">
+            <div className="chart-box">
+              <h4>Head-to-Head Stat Comparison</h4>
+              <div className="chart-canvas-wrap">
+                <BarChart
+                  id="cricket-compare"
+                  labels={compareLabels}
+                  datasets={[
+                    { label: playerA.name, data: compareData(playerA), backgroundColor: "#FF5C5C" },
+                    { label: playerB.name, data: compareData(playerB), backgroundColor: "#D4FF4F" },
+                  ]}
+                />
+              </div>
+            </div>
+            <div className="chart-box">
+              <h4>{playerA.name} — Runs Trend (Last 6)</h4>
+              <div className="chart-canvas-wrap">
+                <LineChart
+                  id="cricket-trend"
+                  labels={trendLabels}
+                  datasets={[
+                    { label: "Runs", data: playerA.recentForm.map((m) => m.runs), borderColor: "#FF5C5C", backgroundColor: "rgba(255,92,92,0.15)", tension: 0.35, fill: true },
+                    { label: "Strike Rate", data: playerA.recentForm.map((m) => m.strikeRate), borderColor: "#4FD8E8", backgroundColor: "rgba(79,216,232,0.1)", tension: 0.35, fill: true },
+                  ]}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="section">
+        <div className="section-head">
+          <h2 className="section-title">Leaderboard</h2>
+          <span className="section-note">click a row to compare</span>
+        </div>
+        <div className="panel">
+          <SortableTable
+            columns={[
+              { key: "name", label: "Player" },
+              { key: "team", label: "Team", render: (r) => <span className="pill">{r.team}</span> },
+              { key: "role", label: "Role" },
+              { key: "runs", label: "Runs" },
+              { key: "average", label: "Avg" },
+              { key: "strikeRate", label: "SR" },
+              { key: "wicketsTaken", label: "Wkts" },
+              { key: "economy", label: "Econ" },
+            ]}
+            rows={players}
+            selectedIds={selected}
+            onRowClick={handleRowClick}
+          />
+        </div>
+      </div>
+    </React.Fragment>
+  );
+}
+
+// ---------- App shell ----------
+
+function App() {
+  const [sport, setSport] = useState("tennis");
+  const [data, setData] = useState(null);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    fetch("data.json")
+      .then((res) => {
+        if (!res.ok) throw new Error("Failed to load data (" + res.status + ")");
+        return res.json();
+      })
+      .then(setData)
+      .catch((err) => setError(err.message));
+  }, []);
+
+  return (
+    <React.Fragment>
+      <nav className="nav">
+        <div className="nav-inner">
+          <div className="brand">
+            <span className="dot"></span>
+            <span className="brand-text">SPORTS STATISTICS DASHBOARD</span>
+          </div>
+          <a className="back-link" href="../index.html">← Back to Portfolio</a>
+        </div>
+      </nav>
+
+      <header className="hero">
+        <div className="wrap">
+          <p className="eyebrow">React · REST-Style Data Fetching · Chart.js Visualization</p>
+          <h1>Sports Statistics Dashboard</h1>
+          <p>An interactive React dashboard for exploring tennis and cricket performance data — compare players head-to-head, track recent form, and browse full sortable leaderboards.</p>
+          <div className="sport-toggle">
+            <button className={"tennis" + (sport === "tennis" ? " active tennis" : "")} onClick={() => setSport("tennis")}>Tennis</button>
+            <button className={"cricket" + (sport === "cricket" ? " active cricket" : "")} onClick={() => setSport("cricket")}>Cricket</button>
+          </div>
+        </div>
+      </header>
+
+      <main className="wrap">
+        {error && <div className="error">Couldn't load data: {error}</div>}
+        {!data && !error && (
+          <div className="loading"><span className="spinner"></span> Fetching sports data…</div>
+        )}
+        {data && sport === "tennis" && <TennisView players={data.tennis.players} />}
+        {data && sport === "cricket" && <CricketView players={data.cricket.players} />}
+      </main>
+
+      <footer>
+        Built with React · Data fetched via a REST-style JSON endpoint · Chart.js for visualization
+      </footer>
+    </React.Fragment>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
