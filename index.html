@@ -9,7 +9,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <style>
   :root{
@@ -179,362 +178,538 @@
 <body>
 <div id="root"></div>
 
-<script type="text/babel" data-presets="react">
-const { useState, useEffect, useMemo, useRef } = React;
+<script>
+const {
+  useState,
+  useEffect,
+  useMemo,
+  useRef
+} = React;
 
 // ---------- Reusable components ----------
 
-function StatCard({ value, label, accent }) {
-  return (
-    <div className={`stat-card ${accent ? "accent-" + accent : ""}`}>
-      <div className="v">{value}</div>
-      <div className="l">{label}</div>
-    </div>
-  );
+function StatCard({
+  value,
+  label,
+  accent
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    className: `stat-card ${accent ? "accent-" + accent : ""}`
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "v"
+  }, value), /*#__PURE__*/React.createElement("div", {
+    className: "l"
+  }, label));
 }
-
-function PlayerSelect({ label, players, value, onChange }) {
-  return (
-    <div className="select-wrap">
-      <label>{label}</label>
-      <select value={value} onChange={(e) => onChange(e.target.value)}>
-        {players.map((p) => (
-          <option key={p.id} value={p.id}>{p.name}</option>
-        ))}
-      </select>
-    </div>
-  );
+function PlayerSelect({
+  label,
+  players,
+  value,
+  onChange
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    className: "select-wrap"
+  }, /*#__PURE__*/React.createElement("label", null, label), /*#__PURE__*/React.createElement("select", {
+    value: value,
+    onChange: e => onChange(e.target.value)
+  }, players.map(p => /*#__PURE__*/React.createElement("option", {
+    key: p.id,
+    value: p.id
+  }, p.name))));
 }
-
-function BarChart({ id, labels, datasets, options }) {
+function BarChart({
+  id,
+  labels,
+  datasets,
+  options
+}) {
   const canvasRef = useRef(null);
   const chartRef = useRef(null);
-
   useEffect(() => {
     if (chartRef.current) chartRef.current.destroy();
     const ctx = canvasRef.current.getContext("2d");
     chartRef.current = new Chart(ctx, {
       type: "bar",
-      data: { labels, datasets },
+      data: {
+        labels,
+        datasets
+      },
       options: {
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: { labels: { color: "#8C9AB8", font: { family: "JetBrains Mono", size: 10 } } },
+          legend: {
+            labels: {
+              color: "#8C9AB8",
+              font: {
+                family: "JetBrains Mono",
+                size: 10
+              }
+            }
+          }
         },
         scales: {
-          x: { ticks: { color: "#8C9AB8", font: { size: 10 } }, grid: { color: "rgba(237,239,244,0.06)" } },
-          y: { ticks: { color: "#8C9AB8", font: { size: 10 } }, grid: { color: "rgba(237,239,244,0.06)" } },
+          x: {
+            ticks: {
+              color: "#8C9AB8",
+              font: {
+                size: 10
+              }
+            },
+            grid: {
+              color: "rgba(237,239,244,0.06)"
+            }
+          },
+          y: {
+            ticks: {
+              color: "#8C9AB8",
+              font: {
+                size: 10
+              }
+            },
+            grid: {
+              color: "rgba(237,239,244,0.06)"
+            }
+          }
         },
-        ...options,
-      },
+        ...options
+      }
     });
     return () => chartRef.current && chartRef.current.destroy();
   }, [JSON.stringify(labels), JSON.stringify(datasets)]);
-
-  return <canvas ref={canvasRef} id={id}></canvas>;
+  return /*#__PURE__*/React.createElement("canvas", {
+    ref: canvasRef,
+    id: id
+  });
 }
-
-function LineChart({ id, labels, datasets }) {
+function LineChart({
+  id,
+  labels,
+  datasets
+}) {
   const canvasRef = useRef(null);
   const chartRef = useRef(null);
-
   useEffect(() => {
     if (chartRef.current) chartRef.current.destroy();
     const ctx = canvasRef.current.getContext("2d");
     chartRef.current = new Chart(ctx, {
       type: "line",
-      data: { labels, datasets },
+      data: {
+        labels,
+        datasets
+      },
       options: {
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: { labels: { color: "#8C9AB8", font: { family: "JetBrains Mono", size: 10 } } },
+          legend: {
+            labels: {
+              color: "#8C9AB8",
+              font: {
+                family: "JetBrains Mono",
+                size: 10
+              }
+            }
+          }
         },
         scales: {
-          x: { ticks: { color: "#8C9AB8", font: { size: 9 } }, grid: { color: "rgba(237,239,244,0.06)" } },
-          y: { ticks: { color: "#8C9AB8", font: { size: 10 } }, grid: { color: "rgba(237,239,244,0.06)" } },
-        },
-      },
+          x: {
+            ticks: {
+              color: "#8C9AB8",
+              font: {
+                size: 9
+              }
+            },
+            grid: {
+              color: "rgba(237,239,244,0.06)"
+            }
+          },
+          y: {
+            ticks: {
+              color: "#8C9AB8",
+              font: {
+                size: 10
+              }
+            },
+            grid: {
+              color: "rgba(237,239,244,0.06)"
+            }
+          }
+        }
+      }
     });
     return () => chartRef.current && chartRef.current.destroy();
   }, [JSON.stringify(labels), JSON.stringify(datasets)]);
-
-  return <canvas ref={canvasRef} id={id}></canvas>;
+  return /*#__PURE__*/React.createElement("canvas", {
+    ref: canvasRef,
+    id: id
+  });
 }
-
-function SortableTable({ columns, rows, selectedIds, onRowClick }) {
+function SortableTable({
+  columns,
+  rows,
+  selectedIds,
+  onRowClick
+}) {
   const [sortKey, setSortKey] = useState(columns[1].key);
   const [sortDir, setSortDir] = useState("desc");
-
   const sortedRows = useMemo(() => {
     const copy = [...rows];
     copy.sort((a, b) => {
-      const av = a[sortKey], bv = b[sortKey];
+      const av = a[sortKey],
+        bv = b[sortKey];
       if (typeof av === "string") return sortDir === "asc" ? av.localeCompare(bv) : bv.localeCompare(av);
       return sortDir === "asc" ? (av ?? -Infinity) - (bv ?? -Infinity) : (bv ?? -Infinity) - (av ?? -Infinity);
     });
     return copy;
   }, [rows, sortKey, sortDir]);
-
   function toggleSort(key) {
-    if (sortKey === key) setSortDir(sortDir === "asc" ? "desc" : "asc");
-    else { setSortKey(key); setSortDir("desc"); }
+    if (sortKey === key) setSortDir(sortDir === "asc" ? "desc" : "asc");else {
+      setSortKey(key);
+      setSortDir("desc");
+    }
   }
-
-  return (
-    <div className="table-scroll">
-      <table>
-        <thead>
-          <tr>
-            {columns.map((c) => (
-              <th key={c.key} className={sortKey === c.key ? "sorted" : ""} onClick={() => toggleSort(c.key)}>
-                {c.label}{sortKey === c.key ? (sortDir === "asc" ? " ▲" : " ▼") : ""}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {sortedRows.map((r) => (
-            <tr key={r.id} className={selectedIds.includes(r.id) ? "selected" : ""} onClick={() => onRowClick(r.id)}>
-              {columns.map((c) => (
-                <td key={c.key} className={c.key === "name" ? "name-cell" : ""}>
-                  {c.render ? c.render(r) : (r[c.key] ?? "—")}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
+  return /*#__PURE__*/React.createElement("div", {
+    className: "table-scroll"
+  }, /*#__PURE__*/React.createElement("table", null, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, columns.map(c => /*#__PURE__*/React.createElement("th", {
+    key: c.key,
+    className: sortKey === c.key ? "sorted" : "",
+    onClick: () => toggleSort(c.key)
+  }, c.label, sortKey === c.key ? sortDir === "asc" ? " ▲" : " ▼" : "")))), /*#__PURE__*/React.createElement("tbody", null, sortedRows.map(r => /*#__PURE__*/React.createElement("tr", {
+    key: r.id,
+    className: selectedIds.includes(r.id) ? "selected" : "",
+    onClick: () => onRowClick(r.id)
+  }, columns.map(c => /*#__PURE__*/React.createElement("td", {
+    key: c.key,
+    className: c.key === "name" ? "name-cell" : ""
+  }, c.render ? c.render(r) : r[c.key] ?? "—")))))));
 }
 
 // ---------- Sport-specific views ----------
 
-function TennisView({ players }) {
+function TennisView({
+  players
+}) {
   const [pA, setPA] = useState(players[0].id);
   const [pB, setPB] = useState(players[1].id);
   const [selected, setSelected] = useState([players[0].id, players[1].id]);
-
-  const playerA = players.find((p) => p.id === pA);
-  const playerB = players.find((p) => p.id === pB);
-
-  useEffect(() => { setSelected([pA, pB]); }, [pA, pB]);
-
+  const playerA = players.find(p => p.id === pA);
+  const playerB = players.find(p => p.id === pB);
+  useEffect(() => {
+    setSelected([pA, pB]);
+  }, [pA, pB]);
   const leagueAvgAces = (players.reduce((s, p) => s + p.acesPerMatch, 0) / players.length).toFixed(1);
   const leagueAvgFirstServe = Math.round(players.reduce((s, p) => s + p.firstServePct, 0) / players.length);
   const topWinRate = players.reduce((best, p) => {
     const wr = p.wins / p.matchesPlayed;
-    return wr > best.wr ? { name: p.name, wr } : best;
-  }, { name: "", wr: 0 });
-
+    return wr > best.wr ? {
+      name: p.name,
+      wr
+    } : best;
+  }, {
+    name: "",
+    wr: 0
+  });
   const compareLabels = ["Aces/Match", "1st Serve %", "BP Conv %", "Winners/Match", "UE/Match"];
-  const compareData = (p) => [p.acesPerMatch, p.firstServePct, p.breakPointConversionPct, p.winnersPerMatch, p.unforcedErrorsPerMatch];
-
+  const compareData = p => [p.acesPerMatch, p.firstServePct, p.breakPointConversionPct, p.winnersPerMatch, p.unforcedErrorsPerMatch];
   const trendLabels = playerA.recentForm.map((m, i) => `M${i + 1}`);
-
   function handleRowClick(id) {
-    setSelected((prev) => {
+    setSelected(prev => {
       const next = prev.includes(id) ? prev : [prev[1], id];
       const uniq = [...new Set(next)].slice(-2);
-      if (uniq.length === 2) { setPA(uniq[0]); setPB(uniq[1]); }
+      if (uniq.length === 2) {
+        setPA(uniq[0]);
+        setPB(uniq[1]);
+      }
       return uniq;
     });
   }
-
-  return (
-    <React.Fragment>
-      <div className="section">
-        <div className="section-head">
-          <h2 className="section-title">League Overview</h2>
-          <span className="section-note">{players.length} players tracked</span>
-        </div>
-        <div className="stat-grid">
-          <StatCard value={leagueAvgAces} label="Avg Aces / Match" accent="tennis" />
-          <StatCard value={leagueAvgFirstServe + "%"} label="Avg 1st Serve %" accent="cyan" />
-          <StatCard value={topWinRate.name} label="Best Win Rate" accent="tennis" />
-          <StatCard value={players.length} label="Players Tracked" accent="cyan" />
-        </div>
-      </div>
-
-      <div className="section">
-        <div className="section-head">
-          <h2 className="section-title">Player Comparison</h2>
-          <span className="section-note">select two players to compare</span>
-        </div>
-        <div className="panel">
-          <div className="compare-grid">
-            <PlayerSelect label="Player A" players={players} value={pA} onChange={setPA} />
-            <PlayerSelect label="Player B" players={players} value={pB} onChange={setPB} />
-          </div>
-          <div className="charts-row">
-            <div className="chart-box">
-              <h4>Head-to-Head Stat Comparison</h4>
-              <div className="chart-canvas-wrap">
-                <BarChart
-                  id="tennis-compare"
-                  labels={compareLabels}
-                  datasets={[
-                    { label: playerA.name, data: compareData(playerA), backgroundColor: "#D4FF4F" },
-                    { label: playerB.name, data: compareData(playerB), backgroundColor: "#FF5C5C" },
-                  ]}
-                />
-              </div>
-            </div>
-            <div className="chart-box">
-              <h4>{playerA.name} — Aces Trend (Last 6)</h4>
-              <div className="chart-canvas-wrap">
-                <LineChart
-                  id="tennis-trend"
-                  labels={trendLabels}
-                  datasets={[
-                    { label: "Aces", data: playerA.recentForm.map((m) => m.aces), borderColor: "#D4FF4F", backgroundColor: "rgba(212,255,79,0.15)", tension: 0.35, fill: true },
-                    { label: "Unforced Errors", data: playerA.recentForm.map((m) => m.unforcedErrors), borderColor: "#4FD8E8", backgroundColor: "rgba(79,216,232,0.1)", tension: 0.35, fill: true },
-                  ]}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="section">
-        <div className="section-head">
-          <h2 className="section-title">Leaderboard</h2>
-          <span className="section-note">click a row to compare</span>
-        </div>
-        <div className="panel">
-          <SortableTable
-            columns={[
-              { key: "name", label: "Player" },
-              { key: "matchesPlayed", label: "Matches" },
-              { key: "wins", label: "Wins" },
-              { key: "acesPerMatch", label: "Aces/M" },
-              { key: "firstServePct", label: "1st Serve %" },
-              { key: "breakPointConversionPct", label: "BP Conv %" },
-              { key: "winnersPerMatch", label: "Winners/M" },
-            ]}
-            rows={players}
-            selectedIds={selected}
-            onRowClick={handleRowClick}
-          />
-        </div>
-      </div>
-    </React.Fragment>
-  );
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "section"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "section-head"
+  }, /*#__PURE__*/React.createElement("h2", {
+    className: "section-title"
+  }, "League Overview"), /*#__PURE__*/React.createElement("span", {
+    className: "section-note"
+  }, players.length, " players tracked")), /*#__PURE__*/React.createElement("div", {
+    className: "stat-grid"
+  }, /*#__PURE__*/React.createElement(StatCard, {
+    value: leagueAvgAces,
+    label: "Avg Aces / Match",
+    accent: "tennis"
+  }), /*#__PURE__*/React.createElement(StatCard, {
+    value: leagueAvgFirstServe + "%",
+    label: "Avg 1st Serve %",
+    accent: "cyan"
+  }), /*#__PURE__*/React.createElement(StatCard, {
+    value: topWinRate.name,
+    label: "Best Win Rate",
+    accent: "tennis"
+  }), /*#__PURE__*/React.createElement(StatCard, {
+    value: players.length,
+    label: "Players Tracked",
+    accent: "cyan"
+  }))), /*#__PURE__*/React.createElement("div", {
+    className: "section"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "section-head"
+  }, /*#__PURE__*/React.createElement("h2", {
+    className: "section-title"
+  }, "Player Comparison"), /*#__PURE__*/React.createElement("span", {
+    className: "section-note"
+  }, "select two players to compare")), /*#__PURE__*/React.createElement("div", {
+    className: "panel"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "compare-grid"
+  }, /*#__PURE__*/React.createElement(PlayerSelect, {
+    label: "Player A",
+    players: players,
+    value: pA,
+    onChange: setPA
+  }), /*#__PURE__*/React.createElement(PlayerSelect, {
+    label: "Player B",
+    players: players,
+    value: pB,
+    onChange: setPB
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "charts-row"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "chart-box"
+  }, /*#__PURE__*/React.createElement("h4", null, "Head-to-Head Stat Comparison"), /*#__PURE__*/React.createElement("div", {
+    className: "chart-canvas-wrap"
+  }, /*#__PURE__*/React.createElement(BarChart, {
+    id: "tennis-compare",
+    labels: compareLabels,
+    datasets: [{
+      label: playerA.name,
+      data: compareData(playerA),
+      backgroundColor: "#D4FF4F"
+    }, {
+      label: playerB.name,
+      data: compareData(playerB),
+      backgroundColor: "#FF5C5C"
+    }]
+  }))), /*#__PURE__*/React.createElement("div", {
+    className: "chart-box"
+  }, /*#__PURE__*/React.createElement("h4", null, playerA.name, " — Aces Trend (Last 6)"), /*#__PURE__*/React.createElement("div", {
+    className: "chart-canvas-wrap"
+  }, /*#__PURE__*/React.createElement(LineChart, {
+    id: "tennis-trend",
+    labels: trendLabels,
+    datasets: [{
+      label: "Aces",
+      data: playerA.recentForm.map(m => m.aces),
+      borderColor: "#D4FF4F",
+      backgroundColor: "rgba(212,255,79,0.15)",
+      tension: 0.35,
+      fill: true
+    }, {
+      label: "Unforced Errors",
+      data: playerA.recentForm.map(m => m.unforcedErrors),
+      borderColor: "#4FD8E8",
+      backgroundColor: "rgba(79,216,232,0.1)",
+      tension: 0.35,
+      fill: true
+    }]
+  })))))), /*#__PURE__*/React.createElement("div", {
+    className: "section"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "section-head"
+  }, /*#__PURE__*/React.createElement("h2", {
+    className: "section-title"
+  }, "Leaderboard"), /*#__PURE__*/React.createElement("span", {
+    className: "section-note"
+  }, "click a row to compare")), /*#__PURE__*/React.createElement("div", {
+    className: "panel"
+  }, /*#__PURE__*/React.createElement(SortableTable, {
+    columns: [{
+      key: "name",
+      label: "Player"
+    }, {
+      key: "matchesPlayed",
+      label: "Matches"
+    }, {
+      key: "wins",
+      label: "Wins"
+    }, {
+      key: "acesPerMatch",
+      label: "Aces/M"
+    }, {
+      key: "firstServePct",
+      label: "1st Serve %"
+    }, {
+      key: "breakPointConversionPct",
+      label: "BP Conv %"
+    }, {
+      key: "winnersPerMatch",
+      label: "Winners/M"
+    }],
+    rows: players,
+    selectedIds: selected,
+    onRowClick: handleRowClick
+  }))));
 }
-
-function CricketView({ players }) {
+function CricketView({
+  players
+}) {
   const [pA, setPA] = useState(players[0].id);
   const [pB, setPB] = useState(players[1].id);
   const [selected, setSelected] = useState([players[0].id, players[1].id]);
-
-  const playerA = players.find((p) => p.id === pA);
-  const playerB = players.find((p) => p.id === pB);
-
-  useEffect(() => { setSelected([pA, pB]); }, [pA, pB]);
-
+  const playerA = players.find(p => p.id === pA);
+  const playerB = players.find(p => p.id === pB);
+  useEffect(() => {
+    setSelected([pA, pB]);
+  }, [pA, pB]);
   const totalRuns = players.reduce((s, p) => s + p.runs, 0);
   const totalWickets = players.reduce((s, p) => s + p.wicketsTaken, 0);
-  const topScorer = players.reduce((best, p) => (p.runs > best.runs ? p : best), players[0]);
-  const teams = [...new Set(players.map((p) => p.team))];
-
+  const topScorer = players.reduce((best, p) => p.runs > best.runs ? p : best, players[0]);
+  const teams = [...new Set(players.map(p => p.team))];
   const compareLabels = ["Runs", "Strike Rate", "Average", "Wickets", "Economy"];
-  const compareData = (p) => [p.runs / 20, p.strikeRate, p.average, p.wicketsTaken, (p.economy || 0) * 10];
-
+  const compareData = p => [p.runs / 20, p.strikeRate, p.average, p.wicketsTaken, (p.economy || 0) * 10];
   const trendLabels = playerA.recentForm.map((m, i) => `M${i + 1}`);
-
   function handleRowClick(id) {
-    setSelected((prev) => {
+    setSelected(prev => {
       const next = prev.includes(id) ? prev : [prev[1], id];
       const uniq = [...new Set(next)].slice(-2);
-      if (uniq.length === 2) { setPA(uniq[0]); setPB(uniq[1]); }
+      if (uniq.length === 2) {
+        setPA(uniq[0]);
+        setPB(uniq[1]);
+      }
       return uniq;
     });
   }
-
-  return (
-    <React.Fragment>
-      <div className="section">
-        <div className="section-head">
-          <h2 className="section-title">League Overview</h2>
-          <span className="section-note">{teams.length} teams · {players.length} players tracked</span>
-        </div>
-        <div className="stat-grid">
-          <StatCard value={totalRuns.toLocaleString()} label="Total Runs Tracked" accent="cricket" />
-          <StatCard value={totalWickets} label="Total Wickets Tracked" accent="cyan" />
-          <StatCard value={topScorer.name} label="Top Run Scorer" accent="cricket" />
-          <StatCard value={teams.length} label="Teams" accent="cyan" />
-        </div>
-      </div>
-
-      <div className="section">
-        <div className="section-head">
-          <h2 className="section-title">Player Comparison</h2>
-          <span className="section-note">select two players to compare (chart normalizes runs ÷20, economy ×10 for scale)</span>
-        </div>
-        <div className="panel">
-          <div className="compare-grid">
-            <PlayerSelect label="Player A" players={players} value={pA} onChange={setPA} />
-            <PlayerSelect label="Player B" players={players} value={pB} onChange={setPB} />
-          </div>
-          <div className="charts-row">
-            <div className="chart-box">
-              <h4>Head-to-Head Stat Comparison</h4>
-              <div className="chart-canvas-wrap">
-                <BarChart
-                  id="cricket-compare"
-                  labels={compareLabels}
-                  datasets={[
-                    { label: playerA.name, data: compareData(playerA), backgroundColor: "#FF5C5C" },
-                    { label: playerB.name, data: compareData(playerB), backgroundColor: "#D4FF4F" },
-                  ]}
-                />
-              </div>
-            </div>
-            <div className="chart-box">
-              <h4>{playerA.name} — Runs Trend (Last 6)</h4>
-              <div className="chart-canvas-wrap">
-                <LineChart
-                  id="cricket-trend"
-                  labels={trendLabels}
-                  datasets={[
-                    { label: "Runs", data: playerA.recentForm.map((m) => m.runs), borderColor: "#FF5C5C", backgroundColor: "rgba(255,92,92,0.15)", tension: 0.35, fill: true },
-                    { label: "Strike Rate", data: playerA.recentForm.map((m) => m.strikeRate), borderColor: "#4FD8E8", backgroundColor: "rgba(79,216,232,0.1)", tension: 0.35, fill: true },
-                  ]}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="section">
-        <div className="section-head">
-          <h2 className="section-title">Leaderboard</h2>
-          <span className="section-note">click a row to compare</span>
-        </div>
-        <div className="panel">
-          <SortableTable
-            columns={[
-              { key: "name", label: "Player" },
-              { key: "team", label: "Team", render: (r) => <span className="pill">{r.team}</span> },
-              { key: "role", label: "Role" },
-              { key: "runs", label: "Runs" },
-              { key: "average", label: "Avg" },
-              { key: "strikeRate", label: "SR" },
-              { key: "wicketsTaken", label: "Wkts" },
-              { key: "economy", label: "Econ" },
-            ]}
-            rows={players}
-            selectedIds={selected}
-            onRowClick={handleRowClick}
-          />
-        </div>
-      </div>
-    </React.Fragment>
-  );
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "section"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "section-head"
+  }, /*#__PURE__*/React.createElement("h2", {
+    className: "section-title"
+  }, "League Overview"), /*#__PURE__*/React.createElement("span", {
+    className: "section-note"
+  }, teams.length, " teams · ", players.length, " players tracked")), /*#__PURE__*/React.createElement("div", {
+    className: "stat-grid"
+  }, /*#__PURE__*/React.createElement(StatCard, {
+    value: totalRuns.toLocaleString(),
+    label: "Total Runs Tracked",
+    accent: "cricket"
+  }), /*#__PURE__*/React.createElement(StatCard, {
+    value: totalWickets,
+    label: "Total Wickets Tracked",
+    accent: "cyan"
+  }), /*#__PURE__*/React.createElement(StatCard, {
+    value: topScorer.name,
+    label: "Top Run Scorer",
+    accent: "cricket"
+  }), /*#__PURE__*/React.createElement(StatCard, {
+    value: teams.length,
+    label: "Teams",
+    accent: "cyan"
+  }))), /*#__PURE__*/React.createElement("div", {
+    className: "section"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "section-head"
+  }, /*#__PURE__*/React.createElement("h2", {
+    className: "section-title"
+  }, "Player Comparison"), /*#__PURE__*/React.createElement("span", {
+    className: "section-note"
+  }, "select two players to compare (chart normalizes runs ÷20, economy ×10 for scale)")), /*#__PURE__*/React.createElement("div", {
+    className: "panel"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "compare-grid"
+  }, /*#__PURE__*/React.createElement(PlayerSelect, {
+    label: "Player A",
+    players: players,
+    value: pA,
+    onChange: setPA
+  }), /*#__PURE__*/React.createElement(PlayerSelect, {
+    label: "Player B",
+    players: players,
+    value: pB,
+    onChange: setPB
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "charts-row"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "chart-box"
+  }, /*#__PURE__*/React.createElement("h4", null, "Head-to-Head Stat Comparison"), /*#__PURE__*/React.createElement("div", {
+    className: "chart-canvas-wrap"
+  }, /*#__PURE__*/React.createElement(BarChart, {
+    id: "cricket-compare",
+    labels: compareLabels,
+    datasets: [{
+      label: playerA.name,
+      data: compareData(playerA),
+      backgroundColor: "#FF5C5C"
+    }, {
+      label: playerB.name,
+      data: compareData(playerB),
+      backgroundColor: "#D4FF4F"
+    }]
+  }))), /*#__PURE__*/React.createElement("div", {
+    className: "chart-box"
+  }, /*#__PURE__*/React.createElement("h4", null, playerA.name, " — Runs Trend (Last 6)"), /*#__PURE__*/React.createElement("div", {
+    className: "chart-canvas-wrap"
+  }, /*#__PURE__*/React.createElement(LineChart, {
+    id: "cricket-trend",
+    labels: trendLabels,
+    datasets: [{
+      label: "Runs",
+      data: playerA.recentForm.map(m => m.runs),
+      borderColor: "#FF5C5C",
+      backgroundColor: "rgba(255,92,92,0.15)",
+      tension: 0.35,
+      fill: true
+    }, {
+      label: "Strike Rate",
+      data: playerA.recentForm.map(m => m.strikeRate),
+      borderColor: "#4FD8E8",
+      backgroundColor: "rgba(79,216,232,0.1)",
+      tension: 0.35,
+      fill: true
+    }]
+  })))))), /*#__PURE__*/React.createElement("div", {
+    className: "section"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "section-head"
+  }, /*#__PURE__*/React.createElement("h2", {
+    className: "section-title"
+  }, "Leaderboard"), /*#__PURE__*/React.createElement("span", {
+    className: "section-note"
+  }, "click a row to compare")), /*#__PURE__*/React.createElement("div", {
+    className: "panel"
+  }, /*#__PURE__*/React.createElement(SortableTable, {
+    columns: [{
+      key: "name",
+      label: "Player"
+    }, {
+      key: "team",
+      label: "Team",
+      render: r => /*#__PURE__*/React.createElement("span", {
+        className: "pill"
+      }, r.team)
+    }, {
+      key: "role",
+      label: "Role"
+    }, {
+      key: "runs",
+      label: "Runs"
+    }, {
+      key: "average",
+      label: "Avg"
+    }, {
+      key: "strikeRate",
+      label: "SR"
+    }, {
+      key: "wicketsTaken",
+      label: "Wkts"
+    }, {
+      key: "economy",
+      label: "Econ"
+    }],
+    rows: players,
+    selectedIds: selected,
+    onRowClick: handleRowClick
+  }))));
 }
 
 // ---------- App shell ----------
@@ -543,58 +718,54 @@ function App() {
   const [sport, setSport] = useState("tennis");
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
-
   useEffect(() => {
-    fetch("data.json")
-      .then((res) => {
-        if (!res.ok) throw new Error("Failed to load data (" + res.status + ")");
-        return res.json();
-      })
-      .then(setData)
-      .catch((err) => setError(err.message));
+    fetch("data.json").then(res => {
+      if (!res.ok) throw new Error("Failed to load data (" + res.status + ")");
+      return res.json();
+    }).then(setData).catch(err => setError(err.message));
   }, []);
-
-  return (
-    <React.Fragment>
-      <nav className="nav">
-        <div className="nav-inner">
-          <div className="brand">
-            <span className="dot"></span>
-            <span className="brand-text">SPORTS STATISTICS DASHBOARD</span>
-          </div>
-          <a className="back-link" href="../index.html">← Back to Portfolio</a>
-        </div>
-      </nav>
-
-      <header className="hero">
-        <div className="wrap">
-          <p className="eyebrow">React · REST-Style Data Fetching · Chart.js Visualization</p>
-          <h1>Sports Statistics Dashboard</h1>
-          <p>An interactive React dashboard for exploring tennis and cricket performance data — compare players head-to-head, track recent form, and browse full sortable leaderboards.</p>
-          <div className="sport-toggle">
-            <button className={"tennis" + (sport === "tennis" ? " active tennis" : "")} onClick={() => setSport("tennis")}>Tennis</button>
-            <button className={"cricket" + (sport === "cricket" ? " active cricket" : "")} onClick={() => setSport("cricket")}>Cricket</button>
-          </div>
-        </div>
-      </header>
-
-      <main className="wrap">
-        {error && <div className="error">Couldn't load data: {error}</div>}
-        {!data && !error && (
-          <div className="loading"><span className="spinner"></span> Fetching sports data…</div>
-        )}
-        {data && sport === "tennis" && <TennisView players={data.tennis.players} />}
-        {data && sport === "cricket" && <CricketView players={data.cricket.players} />}
-      </main>
-
-      <footer>
-        Built with React · Data fetched via a REST-style JSON endpoint · Chart.js for visualization
-      </footer>
-    </React.Fragment>
-  );
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("nav", {
+    className: "nav"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "nav-inner"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "brand"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "dot"
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "brand-text"
+  }, "SPORTS STATISTICS DASHBOARD")), /*#__PURE__*/React.createElement("a", {
+    className: "back-link",
+    href: "../index.html"
+  }, "← Back to Portfolio"))), /*#__PURE__*/React.createElement("header", {
+    className: "hero"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "wrap"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "eyebrow"
+  }, "React · REST-Style Data Fetching · Chart.js Visualization"), /*#__PURE__*/React.createElement("h1", null, "Sports Statistics Dashboard"), /*#__PURE__*/React.createElement("p", null, "An interactive React dashboard for exploring tennis and cricket performance data — compare players head-to-head, track recent form, and browse full sortable leaderboards."), /*#__PURE__*/React.createElement("div", {
+    className: "sport-toggle"
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "tennis" + (sport === "tennis" ? " active tennis" : ""),
+    onClick: () => setSport("tennis")
+  }, "Tennis"), /*#__PURE__*/React.createElement("button", {
+    className: "cricket" + (sport === "cricket" ? " active cricket" : ""),
+    onClick: () => setSport("cricket")
+  }, "Cricket")))), /*#__PURE__*/React.createElement("main", {
+    className: "wrap"
+  }, error && /*#__PURE__*/React.createElement("div", {
+    className: "error"
+  }, "Couldn't load data: ", error), !data && !error && /*#__PURE__*/React.createElement("div", {
+    className: "loading"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "spinner"
+  }), " Fetching sports data…"), data && sport === "tennis" && /*#__PURE__*/React.createElement(TennisView, {
+    players: data.tennis.players
+  }), data && sport === "cricket" && /*#__PURE__*/React.createElement(CricketView, {
+    players: data.cricket.players
+  })), /*#__PURE__*/React.createElement("footer", null, "Built with React · Data fetched via a REST-style JSON endpoint · Chart.js for visualization"));
 }
-
-ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+ReactDOM.createRoot(document.getElementById("root")).render(/*#__PURE__*/React.createElement(App, null));
 </script>
 </body>
 </html>
